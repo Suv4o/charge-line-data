@@ -1,0 +1,32 @@
+{
+  "repo": "charge-line-data",
+  "kind": "data",
+  "describe": "Charge Line's open data: vehicles.json (every EV on sale in Australia) and networks.json (charging networks and their typical prices). The server hands main to every app within the hour.",
+  "baseBranch": "main",
+  "agentAuthors": ["github-actions[bot]"],
+  "titlePrefixes": ["[catalogue] ", "[prices] "],
+  "practiceAuthors": ["Suv4o"],
+  "allowedFiles": ["vehicles.json", "networks.json"],
+  "protectedFiles": [".github/**", "scripts/**", "schema/**", "README.md", "LICENSE"],
+  "dataFiles": { "vehicles.json": "vehicles", "networks.json": "networks" },
+  "maxChangedEntries": 10,
+  "maxPriceChange": 0.25,
+  "requiredChecks": [
+    { "name": "validate", "appId": 15368 }
+  ],
+  "checkTimeoutMinutes": 15,
+  "maxAutoMergesPerDay": 2,
+  "revertPauseDays": 14,
+  "tripwires": [],
+  "oneWayDoors": [
+    "A new vehicle or network id is permanent: the validator and the server refuse any id that disappears, so an addition can only be retired with untilYear",
+    "Changing the schema version or the files' shape",
+    "Top-level settings (the currency, the fallback price) reach every network at once"
+  ],
+  "reviewerModel": "gpt-6.2-sol",
+  "jev": {
+    "model": "typesafe/jev-1.13",
+    "url": "https://openrouter.ai/api/v1/systemone",
+    "thresholds": { "twoWay": 0.9, "smallBlast": 0.9, "hiddenOneWayMax": 0.1, "blockingMax": 0.1, "autoMerge": 0.9 }
+  }
+}
