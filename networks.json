@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-19",
+  "updated": "2026-11-29",
   "currency": "AUD",
   "other": {"fastPerKWh": 0.65, "slowPerKWh": 0.4, "source": "Typical Australian prices for a fast charger and an AC post on a network Charge Line doesn't list (Charge Line's charging price research, 27 October 2026)"},
   "networks": [
@@ -12,6 +12,7 @@
     {"id": "nrma", "name": "NRMA", "match": ["nrma"], "typicalPerKWh": 0.79, "basis": "published", "siteReading": "allowed", "source": "NRMA: priced by location, $0.69–0.99 a kWh in the My NRMA app, members 5c less. Its public table of site prices may be read but not copied into an app without NRMA's permission.", "sourceUrl": "https://www.mynrma.com.au/electric-vehicles/charging", "checked": "2026-10-27"},
     {"id": "jolt", "name": "Jolt", "match": ["jolt"], "typicalPerKWh": 0.45, "freeKWhPerDay": 7, "basis": "estimate", "siteReading": "forbidden", "source": "Jolt: 7 kWh free a day at fast chargers, then paid; Open Charge Map listings say $0.40–0.46 after the free 7 kWh. Its terms forbid scraping.", "sourceUrl": "https://jolt.com.au/fair-use-policy", "checked": "2026-10-27"},
     {"id": "exploren", "name": "Exploren", "match": ["exploren", "engie"], "typicalPerKWh": null, "basis": "none", "siteReading": "forbidden", "source": "Exploren (EVSE, Intellihub Group): drivers pay in the Exploren app; site owners set prices. EVSE bought ENGIE's Australian fast-charging network in April 2025 and moved it into Exploren (The Driven, 8 April 2025). No source we may read states a typical price. Its terms forbid automated reading.", "sourceUrl": "https://thedriven.io/2025/04/08/evse-acquires-engies-australian-and-new-zealand-ev-charging-network/", "checked": "2026-11-19"},
+    {"id": "everty", "name": "Everty", "match": ["everty"], "typicalPerKWh": null, "basis": "none", "siteReading": "unchecked", "source": "Everty: an Australian platform whose site owners run public chargers and set their own prices; drivers pay in the Everty app. No published typical price.", "sourceUrl": "https://everty.com.au/", "checked": "2026-11-29"},
     {"id": "wevolt", "name": "Wevolt", "match": ["wevolt", "electrona"], "typicalPerKWh": null, "basis": "none", "siteReading": "unchecked", "source": "Wevolt: drivers pay in the Wevolt app; independent operators set their own prices, plus a Wevolt service fee (wevolt.com.au/drivers). Electrona's Tasmanian chargers take the Wevolt app or a card. No published typical price. robots.txt blocks AI training crawlers but allows answer agents; terms not checked.", "sourceUrl": "https://wevolt.com.au/drivers", "checked": "2026-11-19"}
   ]
 }
