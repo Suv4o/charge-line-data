@@ -14,18 +14,14 @@ permissions:
   contents: read
   pull-requests: read
   issues: read
-  id-token: write                   # OpenAI workload identity federation: no API key stored anywhere
 engine:
   id: codex
   model: gpt-6.2-sol
   config: |
     model_reasoning_effort = "high"
-  auth:
-    type: github-oidc
-    provider: openai
-    identity-provider-id: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
-    service-account-id: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
-    audience: https://api.openai.com/v1
+  # Signs in with the OPENAI_API_KEY secret: a restricted key (Responses write, Models read) in its own OpenAI
+  # project with a monthly spend cap. Keyless workload identity works on OpenAI's side but not yet in gh-aw
+  # v1.2.2 (gh-aw #81705); switch back to engine.auth github-oidc when a stable release has the fix.
 timeout-minutes: 25
 max-turns: 80
 max-ai-credits: 200                 # US$2 hard stop per review: fact-checking reads web pages
