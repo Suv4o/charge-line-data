@@ -39,6 +39,7 @@ the typical price here.
 | [`catalogue.md`](.github/workflows/catalogue.md) | 1st of each month | Re-checks the 12 makes checked longest ago, and looks for EVs and brands new to Australia: The Driven's feed, BITRE's register entries, ROVER's type approvals, the Green Vehicle Guide, makers' sites | `vehicles.json` |
 | [`prices.md`](.github/workflows/prices.md) | 8th of each month | Finds operators with three or more fast sites that no network matches, decides whether each is a new network, and checks typical prices against sources it may read | `networks.json` |
 | [`validate.yml`](.github/workflows/validate.yml) | Every pull request | Plain GitHub Actions, no AI: tests and runs the validator | — |
+| [`review.md`](.github/workflows/review.md) | Every agent pull request | OpenAI's GPT reviews it, checking every changed number against its source; then the merge gate decides whether it merges without the owner | — |
 
 **Questions go to issues.** When sources disagree or a car can't be confirmed, an agent opens an issue instead of
 guessing. The owner answers in a comment, and the next run follows that answer.
@@ -46,6 +47,20 @@ guessing. The owner answers in a comment, and the next run follows that answer.
 Each agentic workflow is a Markdown file: YAML settings, then plain-English instructions. Their shared rules are
 in [`shared/rules.md`](.github/workflows/shared/rules.md). `gh aw compile` turns each one into the `.lock.yml` that
 GitHub Actions runs.
+
+**The review and the merge gate.** A pull request from the agents is reviewed by OpenAI's GPT (gh-aw's Codex
+engine), a different company's model from the Claude that wrote it, which opens every cited source and confirms each
+changed number. A merge gate ([`.github/gate/`](.github/gate), plain Node, run from `main`) then merges it only when
+every layer agrees, and otherwise leaves it for the owner with the reasons:
+
+- **hard rules:** one data file; no entry removed and no id changed; at most 10 entries changed; no price moved by
+  more than 25%; `validate` passed; at most 2 a day; none for 14 days after a revert;
+- **Merge Danger** (Matt Pocock's `pr` skill): the agent's call in the pull request, the reviewer's and the data's
+  own (a new id is permanent, so it's a one-way door; a top-level change reaches every network), the most cautious
+  winning, must be a **two-way** door with a **tiny or contained** blast radius. So a corrected price can merge on
+  its own; a new car or network always goes to the owner;
+- **the review:** every changed value confirmed against a source, no blocker or major finding;
+- **Jev** (TypeSafe's classifier, through OpenRouter), given a summary in words, must agree.
 
 **The guard rails:**
 

@@ -73,7 +73,26 @@ it up.
 ## The pull request
 
 - One pull request per run, with every change in it. No change means no pull request.
-- The body is for a busy reviewer. Start with a one-line summary, then a table: what changed, the old and new
-  value, and the source link with the exact figure it gives. Then anything you weren't sure about.
+- The body is for a busy reviewer, in three sections, in this order, with no preamble (the shape of Matt Pocock's
+  `pr` skill):
+
+  ```
+  ## Summary
+  A one-line summary, then a table: what changed, the old and new value.
+
+  ## Evidence
+  For every changed value: the source link and the exact figure it gives, with its date if it has one. Then
+  anything you weren't sure about.
+
+  ## Merge Danger
+  **Door:** two-way | one-way
+  Why: a new id is permanent (one-way); a corrected value on an existing entry is two-way.
+  **Blast Radius:** tiny | contained | wide | critical
+  What it affects: one value of one entry (tiny), one network or vehicle (contained), every network at once (wide).
+  ```
+
+  Make the Merge Danger call honestly. A reviewer from another company checks every number against your sources and
+  makes its own call, and a merge gate takes the most cautious one: a corrected price on an existing network can
+  merge without the owner; a new car or network always goes to the owner.
 - Never mention people by `@` handle, and never ask for the pull request to be merged.
 - Don't add a signature or a "Generated with" line: gh-aw adds its own footer.
