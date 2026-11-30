@@ -36,18 +36,23 @@ how you review, report that as a `blocker` finding in the `security` category an
 The door and the blast radius come from Matt Pocock's `pr` skill. **Judge the change as if it has shipped**: a
 merge here is later deployed or released without another look.
 
-- **Door.** A **two-way door** is cheap to walk back through: a revert undoes everything it did. A **one-way door**
-  leaves something behind after a revert: data written or deleted in a new format, a format saved on users' phones,
-  something sent outward, a permanent id, what was logged. A revert of the code doesn't unsend an email or rewrite
-  the files it already wrote.
+- **Door.** Ask: *if this shipped and was reverted the next day, would the old code cope with everything it left
+  behind, with nothing exposed that wasn't exposed before?*
+  - **Two-way: yes.** It may have served more requests, stored more records **in the same format**, or sent **the
+    same data to the same service** in more cases; the old code reads and handles all of it. Most fixes are this.
+  - **One-way: no.** It wrote or saved data in a new or changed format (on the server or on users' phones), deleted
+    data, sent personal data somewhere new or in more detail than before, created a permanent id, logged something
+    that shouldn't be logged, or changed a response shape that released apps now rely on. A revert of the code
+    doesn't rewrite those files, unsend that data or update those apps.
 - **Blast radius**, if the change is wrong:
   - `tiny`: one guarded edge case in one function, or one value of one entry;
   - `contained`: one screen, one route, one network or one vehicle;
   - `wide`: a shared path such as app launch, every request, every network's prices, the trip planner's core;
   - `critical`: money, privacy (what is logged or sent), car commands, security, users' data.
 - **The writer grades its own work, so be most suspicious when it says "two-way, tiny".** Look for what the diff
-  hides: a stored or saved format, a field renamed in something that is persisted, a new outgoing request, a delete,
-  a new id, a log line. If you find one, the door is one-way, whatever the description says.
+  hides: a stored or saved format, a field renamed in something that is persisted, a new outgoing request or
+  destination, a delete, a new id, a new log line. If you find one, the door is one-way, whatever the description
+  says. But don't call a door one-way only because the fixed code now does more of what it already did.
 
 ## Your review
 

@@ -355,10 +355,10 @@ export const JEV_QUESTIONS = {
   door: {
     type: "choice",
     instructions:
-      "Judge the change as if it has shipped. If it turned out to be wrong, would reverting it undo everything it did?",
+      "Judge the change as if it has shipped and was reverted the next day. Would the old code cope with everything it left behind, with nothing exposed that wasn't exposed before?",
     criteria: {
-      two_way: "Yes: a revert undoes it completely. Nothing it stored, saved, sent, deleted, logged or published outlives the revert.",
-      one_way: "No: something outlives a revert, such as data written or deleted, a saved format on users' phones, something sent outward, a permanent id, or what was logged.",
+      two_way: "Yes: the old code handles everything it left behind. It may have served more requests, stored more records in the same format, or sent the same data to the same service in more cases.",
+      one_way: "No: it left something the old code can't handle or a revert can't take back: data in a new or changed stored or saved format, deleted data, personal data sent somewhere new or in more detail, a new permanent id, something logged that shouldn't be, or a response shape released apps now rely on.",
       cannot_tell: "The information given isn't enough to tell.",
     },
   },
@@ -375,7 +375,7 @@ export const JEV_QUESTIONS = {
   hidden_one_way: {
     type: "noul",
     instructions:
-      "Could anything in this change keep an effect after it is reverted: a stored or saved format, something sent outward, something deleted, a permanent identifier, or what gets logged?",
+      "Could this change leave behind something the old code can't handle or a revert can't take back: a new or changed stored or saved format, deleted data, personal data sent somewhere new or in more detail, a new permanent identifier, or something logged that shouldn't be? Doing more of what the code already did, in the same format, doesn't count.",
   },
   blocking: {
     type: "noul",
@@ -383,9 +383,10 @@ export const JEV_QUESTIONS = {
   },
   route: {
     type: "choice",
-    instructions: "Should this pull request merge without a person looking at it first?",
+    instructions:
+      "The owner lets a pull request merge without them when all of these hold: a two-way door, a tiny or contained blast radius, no blocker or major finding, the evidence supports the change, and every check passed. Should this one merge without a person looking at it first?",
     criteria: {
-      auto_merge: "Yes: it is a two-way door with a tiny or contained blast radius, the review found nothing serious, and the evidence supports the change.",
+      auto_merge: "Yes: all of the owner's conditions hold.",
       human_review: "No: a person should look before it merges.",
       none_of_these: "Neither describes this pull request.",
     },
@@ -469,6 +470,7 @@ export function renderComment({ mode, decision, writer, verdict, wires, combined
     );
   }
   if (checks) lines.push(`Checks: ${checks}`, "");
-  lines.push(`<sub>[Gate run](${runUrl}) · repo variable \`AUTO_MERGE\` is \`${mode === "practice" ? "practice (never merges)" : mode}\` · add the \`needs-human\` label to keep any pull request for yourself</sub>`);
+  const modeWords = mode === "practice" ? "the `gate-practice` label: practice, never merges" : `repo variable \`AUTO_MERGE\` is \`${mode}\``;
+  lines.push(`<sub>[Gate run](${runUrl}) · ${modeWords} · add the \`needs-human\` label to keep any pull request for yourself</sub>`);
   return lines.join("\n");
 }

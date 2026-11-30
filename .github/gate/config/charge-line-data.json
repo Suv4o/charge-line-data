@@ -27,6 +27,7 @@
   "jev": {
     "model": "typesafe/jev-1.13",
     "url": "https://openrouter.ai/api/v1/systemone",
-    "thresholds": { "twoWay": 0.9, "smallBlast": 0.9, "hiddenOneWayMax": 0.1, "blockingMax": 0.1, "autoMerge": 0.9 }
+    "thresholds": { "twoWay": 0.9, "smallBlast": 0.9, "hiddenOneWayMax": 0.3, "blockingMax": 0.3, "autoMerge": 0.5 },
+    "calibration": "2026-11-30 practice run, 14 cases: the clean ones scored merge-without-a-person 57%, outlives-a-revert at most 19%, blocking at most 11%; every risky one scored merge-without-a-person at most 7%, and outlives-a-revert at least 74% or blocking at least 58%. Jev routes; the rules, tripwires, reviewer and checks are the safety layers."
   }
 }
