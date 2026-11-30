@@ -62,6 +62,9 @@ every layer agrees, and otherwise leaves it for the owner with the reasons:
 - **the review:** every changed value confirmed against a source, no blocker or major finding;
 - **Jev** (TypeSafe's classifier, through OpenRouter), given a summary in words, must agree.
 
+The reviewer signs in to OpenAI with a restricted key (it can only call models) from a project with its own spend
+limit, because gh-aw can't use OpenAI's keyless sign-in yet ([gh-aw #81705](https://github.com/github/gh-aw/issues/81705)).
+
 **The guard rails:**
 
 - **The agent can't write.** It runs read-only. When it asks for a pull request, a separate job builds it, after a

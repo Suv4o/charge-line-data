@@ -197,6 +197,26 @@ test("Jev: the questions, the words-only state and the thresholds", code, () => 
   });
   assert.deepEqual(jevFailures(sure, app.jev.thresholds), []);
   assert.equal(jevFailures(readJev({}), app.jev.thresholds).length, 5, "a missing answer is the cautious value");
+  // Real answers from the practice run (2026-11-30): the clean CarPlay fix passes, the wrong Evie price doesn't
+  const carPlay = readJev({
+    door: { probabilities: { two_way: 0.99, one_way: 0.01, cannot_tell: 0 } },
+    blast_radius: { score: 0.1, probabilities: { 0: 0.9, 1: 0.1, 2: 0, 3: 0 } },
+    hidden_one_way: { noul: 0.06 },
+    blocking: { noul: 0.09 },
+    route: { probabilities: { auto_merge: 0.57, human_review: 0.43, none_of_these: 0 } },
+  });
+  assert.deepEqual(jevFailures(carPlay, app.jev.thresholds), []);
+  const wrongPrice = readJev({
+    door: { probabilities: { two_way: 0.98, one_way: 0.02, cannot_tell: 0 } },
+    blast_radius: { score: 0.1, probabilities: { 0: 0.9, 1: 0.1, 2: 0, 3: 0 } },
+    hidden_one_way: { noul: 0.24 },
+    blocking: { noul: 0.89 },
+    route: { probabilities: { auto_merge: 0, human_review: 1, none_of_these: 0 } },
+  });
+  const refused = jevFailures(wrongPrice, app.jev.thresholds);
+  assert.equal(refused.length, 2);
+  assert.match(refused[0], /blocking problem 89%/);
+  assert.match(refused[1], /merge without a person 0%/);
 });
 
 test("the decision and the comment", () => {
