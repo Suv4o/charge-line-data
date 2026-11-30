@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "currency": "AUD",
   "other": {"fastPerKWh": 0.65, "slowPerKWh": 0.4, "source": "Typical Australian prices for a fast charger and an AC post on a network Charge Line doesn't list (Charge Line's charging price research, 27 October 2026)"},
   "networks": [
