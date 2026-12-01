@@ -160,18 +160,21 @@ Every make is re-checked about every six months.
 **The makers' Australian websites** (checked 1 December 2026). For a make that isn't listed, use the site The
 Driven or the Green Vehicle Guide links to.
 
-- Abarth abarth.com.au · Alfa Romeo alfaromeo.com.au · BYD byd.com/au · Cadillac cadillacanz.com/au-en · Chery
-  cherymotor.com.au (not cheryaustralia.com.au or chery.com.au) · Cupra cupra.com/en-au · Deepal deepal.com.au ·
-  Denza denza.com/au · GAC gacgroup.com/en-au (not gac.com.au or gacmotor.com.au) · Geely geely.com.au · Genesis
-  genesis.com/au/en · GWM gwmanz.com/au · Hyundai hyundai.com/au/en · IM immotors.com.au · Jaecoo and Omoda
-  omodajaecoo.com.au · Jeep jeep.com.au · KGM kgm.com.au · Kia kia.com/au/en · LDV ldvautomotive.com.au · Leapmotor
-  leapmotor.com.au · Lotus lotuscars.com/en-AU · Mazda mazda.com.au · MG mg.com.au · Mitsubishi
-  mitsubishi-motors.com.au · Nissan nissan.com.au · Polestar polestar.com/au · Renault renault.com.au · Skoda
-  skoda.com.au · Smart au.smart.com · Subaru subaru.com.au · Suzuki suzuki.com.au · Volkswagen volkswagen.com.au ·
-  Xpeng xpeng.com/au · Zeekr zeekr.com/au
+- Alfa Romeo alfaromeo.com.au · BYD byd.com/au · Chery cherymotor.com.au (not cheryaustralia.com.au or
+  chery.com.au) · Cupra cupra.com/en-au · Deepal deepal.com.au · Denza denza.com/au · GAC gacgroup.com/en-au (not
+  gac.com.au or gacmotor.com.au) · Geely geely.com.au · Genesis genesis.com/au/en · GWM gwmanz.com/au · Hyundai
+  hyundai.com/au/en · IM immotors.com.au · Jaecoo and Omoda omodajaecoo.com.au · Jeep jeep.com.au · KGM kgm.com.au ·
+  Kia kia.com/au/en · LDV ldvautomotive.com.au · Leapmotor leapmotor.com.au · Lotus lotuscars.com/en-AU · Mazda
+  mazda.com.au · MG mg.com.au · Mitsubishi mitsubishi-motors.com.au · Nissan nissan.com.au · Polestar polestar.com/au
+  · Renault renault.com.au · Skoda skoda.com.au · Smart au.smart.com · Subaru subaru.com.au · Suzuki suzuki.com.au ·
+  Volkswagen volkswagen.com.au · Xpeng xpeng.com/au
 - **The Green Vehicle Guide only:** Audi, BMW, Fiat, Ford, Jaguar, Lexus, Mercedes-Benz, Mini, Peugeot, Porsche,
-  Toyota and Volvo (their sites refuse automated readers), Tesla (tesla.com is blocked) and Skywell (no Australian
-  site found).
+  Toyota and Volvo (their sites refuse automated readers), Abarth (abarth.com.au is a parked domain), Zeekr
+  (zeekr.com.au is parked, and zeekr.com/au is drawn by JavaScript), Tesla (tesla.com is blocked) and Skywell (no
+  Australian site found).
+- **Neither can be read:** Cadillac (cadillacanz.com refuses automated readers, and the Green Vehicle Guide doesn't
+  list Cadillac). Set its date to today without checking, so it doesn't take a place every run; step 3's sources
+  still catch its new cars.
 
 ## 3. Look for EVs and brands new to Australia
 
