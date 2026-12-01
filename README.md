@@ -36,7 +36,7 @@ the typical price here.
 
 | Workflow | When | What it does | May change |
 | --- | --- | --- | --- |
-| [`catalogue.md`](.github/workflows/catalogue.md) | 1st of each month | Re-checks the 12 makes checked longest ago, and looks for EVs and brands new to Australia: The Driven's feed, BITRE's register entries, ROVER's type approvals, the Green Vehicle Guide, makers' sites | `vehicles.json` |
+| [`catalogue.md`](.github/workflows/catalogue.md) | 1st of each month | Re-checks the 8 makes checked longest ago, and looks for EVs and brands new to Australia: The Driven's feed, BITRE's register entries, ROVER's type approvals, the Green Vehicle Guide, makers' sites | `vehicles.json` |
 | [`prices.md`](.github/workflows/prices.md) | 8th of each month | Finds operators with three or more fast sites that no network matches, decides whether each is a new network, and checks typical prices against sources it may read | `networks.json` |
 | [`validate.yml`](.github/workflows/validate.yml) | Every pull request | Plain GitHub Actions, no AI: tests and runs the validator | — |
 | [`review.md`](.github/workflows/review.md) | Every agent pull request | OpenAI's GPT reviews it, checking every changed number against its source; then the merge gate decides whether it merges without the owner | — |
