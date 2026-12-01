@@ -19,7 +19,9 @@ permissions:
 engine:
   id: claude
   model: ${{ inputs.model || 'claude-opus-5-5' }}
-  args: ["--settings", "{\"skipWebFetchPreflight\": true}"]   # Claude's own domain check can't leave the sandbox; the firewall decides
+  # skipWebFetchPreflight: Claude's own domain check can't leave the sandbox; the firewall decides.
+  # deny Task/Agent: helper agents' calls count toward max-turns, and three of them used up the 1 December 2026 run.
+  args: ["--settings", "{\"skipWebFetchPreflight\": true, \"permissions\": {\"deny\": [\"Task\", \"Agent\"]}}"]
   auth:
     type: github-oidc
     provider: anthropic
@@ -93,6 +95,8 @@ network:
     - zeekr.com
     - leapmotor.com
     - avatr.com
+    - cupra.com
+    - gacgroup.com
   blocked: [carexpert.com.au, carsguide.com.au, chasingcars.com.au, whichcar.com.au, drive.com.au, ancap.com.au, evcentral.com.au, ev-database.org, tesla.com, bp.com, chargefox.com, jolt.com.au, joltcharge.com, exploren.com.au]
   hosted-web:
     blocked: [carexpert.com.au, carsguide.com.au, chasingcars.com.au, whichcar.com.au, drive.com.au, ancap.com.au, evcentral.com.au, ev-database.org, tesla.com, bp.com, chargefox.com, jolt.com.au, joltcharge.com, exploren.com.au]
@@ -129,18 +133,45 @@ are missing:
   `status` is `announced`, `approved` (on ROVER or the register), `on-sale`, `added` or `not-an-ev`, and each
   `quote` is the source's own words, 25 words at most.
 
-## 2. Re-check up to 12 makes
+## 2. Re-check up to 8 makes
 
-Do this every run, before step 3. Keep each make brief: its Australian model range page, and one spec page only
-where a figure looks out of date. Take the makes in `vehicles.json` whose date in `checked-makes.json` is oldest (a make with no date first), up to
-12. For each one, on the maker's Australian website and the Green Vehicle Guide (greenvehicleguide.gov.au):
+Do this every run, before step 3. Take the makes in `vehicles.json` whose date in `checked-makes.json` is oldest (a
+make with no date first), up to 8. For each one, on the maker's Australian website (listed below) and the Green
+Vehicle Guide (greenvehicleguide.gov.au):
 
 - **Missing cars:** a model or variant on sale in Australia now that isn't in the file.
 - **Cars no longer sold new:** set `untilYear` to the last model year sold. Never delete the entry.
 - **Changed figures** for cars still on sale: battery, WLTP range, DC or AC charging power, the fast-charge claim.
   Change a figure only when the maker or the Green Vehicle Guide states it for the Australian car.
 
-Then set the make's date in `checked-makes.json` to today. Every make is re-checked about every four months.
+**Keep each make brief.** This run has a fixed number of model calls, and a run that runs out of them saves nothing:
+
+- Read the make's Australian model range page at the address below, and one spec page only where a figure looks
+  out of date. Don't guess other addresses or search for the maker's site.
+- **One try.** If the site doesn't load (an error, a certificate problem, a refusal or a timeout), use the Green
+  Vehicle Guide alone for that make. If that fails too, leave the make's date as it is, so the next run tries it
+  again, and say so in your report.
+- Do the work yourself: don't start helper agents.
+- Set the make's date in `checked-makes.json` to today as soon as you finish it, not at the end, so a run that's
+  cut short keeps its progress.
+
+Every make is re-checked about every six months.
+
+**The makers' Australian websites** (checked 1 December 2026). For a make that isn't listed, use the site The
+Driven or the Green Vehicle Guide links to.
+
+- Abarth abarth.com.au · Alfa Romeo alfaromeo.com.au · BYD byd.com/au · Cadillac cadillacanz.com/au-en · Chery
+  cherymotor.com.au (not cheryaustralia.com.au or chery.com.au) · Cupra cupra.com/en-au · Deepal deepal.com.au ·
+  Denza denza.com/au · GAC gacgroup.com/en-au (not gac.com.au or gacmotor.com.au) · Geely geely.com.au · Genesis
+  genesis.com/au/en · GWM gwmanz.com/au · Hyundai hyundai.com/au/en · IM immotors.com.au · Jaecoo and Omoda
+  omodajaecoo.com.au · Jeep jeep.com.au · KGM kgm.com.au · Kia kia.com/au/en · LDV ldvautomotive.com.au · Leapmotor
+  leapmotor.com.au · Lotus lotuscars.com/en-AU · Mazda mazda.com.au · MG mg.com.au · Mitsubishi
+  mitsubishi-motors.com.au · Nissan nissan.com.au · Polestar polestar.com/au · Renault renault.com.au · Skoda
+  skoda.com.au · Smart au.smart.com · Subaru subaru.com.au · Suzuki suzuki.com.au · Volkswagen volkswagen.com.au ·
+  Xpeng xpeng.com/au · Zeekr zeekr.com/au
+- **The Green Vehicle Guide only:** Audi, BMW, Fiat, Ford, Jaguar, Lexus, Mercedes-Benz, Mini, Peugeot, Porsche,
+  Toyota and Volvo (their sites refuse automated readers), Tesla (tesla.com is blocked) and Skywell (no Australian
+  site found).
 
 ## 3. Look for EVs and brands new to Australia
 
