@@ -17,9 +17,14 @@
     "make": "Deepal",
     "model": "S05",
     "firstSeen": "2026-11-19",
-    "lastSeen": "2026-11-19",
-    "status": "announced",
+    "lastSeen": "2026-12-01",
+    "status": "approved",
     "evidence": [
+      {
+        "url": "https://www.rover.infrastructure.gov.au/PublishedApprovals/VTAApprovals/",
+        "date": "2026-11-13",
+        "quote": "VTA-064127 Deepal C673, Chongqing Changan, In Force 13/11/2026 (likely S05; The Driven 27 Nov reports S05 key specs, not read)"
+      },
       {
         "url": "https://www.deepal.com.au/vehicles/deepal/s05/",
         "date": "2026-11-19",
@@ -150,6 +155,118 @@
         "url": "https://thedriven.io/2026/11/13/avatrs-australian-website-goes-live-with-07l-electric-suv-and-06t-wagon/",
         "date": "2026-11-13",
         "quote": "with the SUV due to arrive first in early 2027."
+      }
+    ]
+  },
+  {
+    "make": "Zeekr",
+    "model": "7GT",
+    "firstSeen": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "added",
+    "evidence": [
+      {
+        "url": "https://thedriven.io/2026/12/01/zeekr-electric-wagon-to-start-at-55900-in-australia-with-up-to-670-km-of-range/",
+        "date": "2026-12-01",
+        "quote": "the entry-level rear-wheel drive variant features a 75 kWh battery delivering up to 525 km of WLTP range"
+      }
+    ]
+  },
+  {
+    "make": "BMW",
+    "model": "iX xDrive45 / xDrive60 / M70 (2025 update)",
+    "firstSeen": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "on-sale",
+    "evidence": [
+      {
+        "url": "https://www.greenvehicleguide.gov.au/Vehicle/ViewMatchingVariants?vehicleDisplayId=36839",
+        "date": "2026-12-01",
+        "quote": "BMW iX xDrive45 Wagon Auto (released 2025); Electric range (Km) 522. GVG lacks WLTP and DC; xDrive60/M70 DC figures conflict (195 vs 270 kW)."
+      }
+    ]
+  },
+  {
+    "make": "BMW",
+    "model": "i4 eDrive35, iX3 40, i7 M70, iX2 eDrive20",
+    "firstSeen": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "approved",
+    "evidence": [
+      {
+        "url": "https://www.greenvehicleguide.gov.au/",
+        "date": "2026-12-01",
+        "quote": "Variants listed on GVG (BMW G26 i4 eDrive35; iX3 40; 7 Series i7 M70 xDrive; iX2 eDrive20) but not in vehicles.json; need WLTP and DC source."
+      }
+    ]
+  },
+  {
+    "make": "Audi",
+    "model": "S e-tron GT / RS e-tron GT Performance, Q4 quattro performance",
+    "firstSeen": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "approved",
+    "evidence": [
+      {
+        "url": "https://www.greenvehicleguide.gov.au/",
+        "date": "2026-12-01",
+        "quote": "GVG lists S e-tron GT, RS e-tron GT Performance, Q4 e-tron quattro performance; file has only 2021 e-tron GT quattro/RS. Need facelift WLTP and DC."
+      }
+    ]
+  },
+  {
+    "make": "Audi",
+    "model": "A6 e-tron / S6 e-tron",
+    "firstSeen": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "approved",
+    "evidence": [
+      {
+        "url": "https://www.bendigoadvertiser.com.au/story/9108751/audi-australia-pulls-the-plug-on-a6-e-tron-luxury-ev/",
+        "date": "2025",
+        "quote": "decided not to introduce the A6 e-tron or S6 e-tron model to the Australian market at this time (ROVER VTA-064308 still in force)"
+      }
+    ]
+  },
+  {
+    "make": "Cupra",
+    "model": "Tavascan V 140kW",
+    "firstSeen": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "approved",
+    "evidence": [
+      {
+        "url": "https://www.greenvehicleguide.gov.au/",
+        "date": "2026-12-01",
+        "quote": "GVG Tavascan variants: Endurance 210kW, V 140kW, VZ 250kW. V 140kW not in file; need WLTP and DC for it."
+      }
+    ]
+  },
+  {
+    "make": "Tesla",
+    "model": "Model S / Model X",
+    "firstSeen": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "on-sale",
+    "evidence": [
+      {
+        "url": "https://www.greenvehicleguide.gov.au/",
+        "date": "2026-12-01",
+        "quote": "GVG lists Model S LongRange (SA3EB), Performance and Model X Long Range, Performance; none in file. tesla.com blocked; needs another source."
+      }
+    ]
+  },
+  {
+    "make": "Jetour",
+    "model": "Jetour 20",
+    "firstSeen": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "not-an-ev",
+    "evidence": [
+      {
+        "url": "https://thedriven.io/2026/11/26/another-chinese-electric-brand-land-in-australia-this-time-focused-on-soft-roading-and-off-road-models/",
+        "date": "2026-11-26",
+        "quote": "This first model will be called the Jetour 20, and is a soft-roader powered by a plug-in hybrid powertrain"
       }
     ]
   },
