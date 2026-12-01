@@ -97,6 +97,7 @@ network:
     - avatr.com
     - cupra.com
     - gacgroup.com
+    - zeekrlife.com
   blocked: [carexpert.com.au, carsguide.com.au, chasingcars.com.au, whichcar.com.au, drive.com.au, ancap.com.au, evcentral.com.au, ev-database.org, tesla.com, bp.com, chargefox.com, jolt.com.au, joltcharge.com, exploren.com.au]
   hosted-web:
     blocked: [carexpert.com.au, carsguide.com.au, chasingcars.com.au, whichcar.com.au, drive.com.au, ancap.com.au, evcentral.com.au, ev-database.org, tesla.com, bp.com, chargefox.com, jolt.com.au, joltcharge.com, exploren.com.au]
@@ -167,11 +168,11 @@ Driven or the Green Vehicle Guide links to.
   Kia kia.com/au/en · LDV ldvautomotive.com.au · Leapmotor leapmotor.com.au · Lotus lotuscars.com/en-AU · Mazda
   mazda.com.au · MG mg.com.au · Mitsubishi mitsubishi-motors.com.au · Nissan nissan.com.au · Polestar polestar.com/au
   · Renault renault.com.au · Skoda skoda.com.au · Smart au.smart.com · Subaru subaru.com.au · Suzuki suzuki.com.au ·
-  Volkswagen volkswagen.com.au · Xpeng xpeng.com/au
+  Volkswagen volkswagen.com.au · Xpeng xpeng.com/au · Zeekr zeekrlife.com/en-au (not zeekr.com.au, which is parked,
+  or zeekr.com/au)
 - **The Green Vehicle Guide only:** Audi, BMW, Fiat, Ford, Jaguar, Lexus, Mercedes-Benz, Mini, Peugeot, Porsche,
-  Toyota and Volvo (their sites refuse automated readers), Abarth (abarth.com.au is a parked domain), Zeekr
-  (zeekr.com.au is parked, and zeekr.com/au is drawn by JavaScript), Tesla (tesla.com is blocked) and Skywell (no
-  Australian site found).
+  Toyota and Volvo (their sites refuse automated readers), Abarth (abarth.com.au is a parked domain), Tesla
+  (tesla.com is blocked) and Skywell (no Australian site found).
 - **Neither can be read:** Cadillac (cadillacanz.com refuses automated readers, and the Green Vehicle Guide doesn't
   list Cadillac). Set its date to today without checking, so it doesn't take a place every run; step 3's sources
   still catch its new cars.
