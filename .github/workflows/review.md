@@ -63,10 +63,13 @@ network:
     - zeekr.com
     - leapmotor.com
     - avatr.com
+    - cupra.com
+    - gacgroup.com
+    - zeekrlife.com
   # The same do-not-read list as the agents: their terms forbid automated reading, or they refuse automated readers
-  blocked: [carexpert.com.au, carsguide.com.au, chasingcars.com.au, whichcar.com.au, drive.com.au, ancap.com.au, evcentral.com.au, ev-database.org, tesla.com, bp.com, chargefox.com, jolt.com.au, joltcharge.com, exploren.com.au]
+  blocked: [carexpert.com.au, carsguide.com.au, chasingcars.com.au, whichcar.com.au, drive.com.au, ancap.com.au, evcentral.com.au, ev-database.org, tesla.com, bp.com, chargefox.com, jolt.com.au, joltcharge.com, exploren.com.au, elanga.com.au]
   hosted-web:
-    blocked: [carexpert.com.au, carsguide.com.au, chasingcars.com.au, whichcar.com.au, drive.com.au, ancap.com.au, evcentral.com.au, ev-database.org, tesla.com, bp.com, chargefox.com, jolt.com.au, joltcharge.com, exploren.com.au]
+    blocked: [carexpert.com.au, carsguide.com.au, chasingcars.com.au, whichcar.com.au, drive.com.au, ancap.com.au, evcentral.com.au, ev-database.org, tesla.com, bp.com, chargefox.com, jolt.com.au, joltcharge.com, exploren.com.au, elanga.com.au]
 safe-outputs:
   create-pull-request-review-comment:
     max: 10
@@ -96,7 +99,7 @@ here; each changes one file, and its description gives a table of changes and th
    exact figure on the page. A value is **confirmed** only when a page you opened states that figure (or one that
    rounds to it) for the same car, variant or network, in Australia.
 3. **Never read the do-not-read sites:** CarExpert, CarsGuide, Chasing Cars, WhichCar, Drive, ANCAP, EV Central,
-   EVDB (EV Database), tesla.com, bp.com, Chargefox, Jolt and Exploren. A value whose only source is one of them is
+   EVDB (EV Database), tesla.com, bp.com, Chargefox, Jolt, Exploren and Elanga. A value whose only source is one of them is
    unconfirmed. Open at most five pages on thedriven.io, which asks for 10 seconds between requests.
 4. Count the confirmed and unconfirmed values for the verdict. A value you found different from its source is
    unconfirmed, and a `major` finding in the `data` category.
