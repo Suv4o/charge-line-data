@@ -74,7 +74,7 @@ limit, because gh-aw can't use OpenAI's keyless sign-in yet ([gh-aw #81705](http
 - **Sites it may not read are blocked, not just discouraged:**
   - The agent's own downloads go through a firewall that allows only listed sites.
   - Claude's web search and fetch block sites whose terms forbid automated reading (CarExpert, CarsGuide, Chasing
-    Cars, WhichCar, Drive, ANCAP, EV Central, EVDB, tesla.com, bp.com, Chargefox, Jolt, Exploren).
+    Cars, WhichCar, Drive, ANCAP, EV Central, EVDB, tesla.com, bp.com, Chargefox, Jolt, Exploren, Elanga).
 - **Polite downloads.** The Driven's feed and BITRE's spreadsheet are fetched by a plain script before the agent
   starts, 10 seconds apart as The Driven asks. They're not fetched by the AI.
 - **Spending caps.** A hard limit per run and per day for each workflow (set in its frontmatter), plus a monthly
