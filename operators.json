@@ -94,5 +94,13 @@
     "lastSeen": "2026-11-19",
     "decision": "roaming",
     "notes": "Part of WA EV Network; Chargefox app. 'horizon power' added to chargefox match."
+  },
+  {
+    "operator": "Elanga (AU)",
+    "fastSites": 3,
+    "firstSeen": "2026-12-08",
+    "lastSeen": "2026-12-08",
+    "decision": "added",
+    "notes": "Own app network (Elanga Pty Ltd, Qld/NSW). Terms 4.1(h) prohibit any automated use of website -> siteReading forbidden. Price null: per-site, time-of-use (Chatswood 39-89c; PlugShare $0.50/$0.65 at Sunnybank sites). 2026-12-08 price check: aggregator sites claim NRMA now mostly 69c (vs our 0.79) and Ampol 75c (vs 0.69); unverified, mynrma.com.au returned 403."
   }
 ]
