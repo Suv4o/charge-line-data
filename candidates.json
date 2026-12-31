@@ -271,6 +271,137 @@
     ]
   },
   {
+    "make": "GAC",
+    "model": "AION UT",
+    "firstSeen": "2026-12-31",
+    "lastSeen": "2026-12-31",
+    "status": "on-sale",
+    "evidence": [
+      {
+        "url": "https://www.gacgroup.com/en-au/hatchback/aion-ut",
+        "date": "2026-12-31",
+        "quote": "WLTP 430km Range; Maximum 24min from 30%-80% fast charging. No battery kWh, peak DC kW or price figure on page."
+      }
+    ]
+  },
+  {
+    "make": "GWM",
+    "model": "Haval Jolion Max BEV (Lux, Ultra)",
+    "firstSeen": "2026-12-31",
+    "lastSeen": "2026-12-31",
+    "status": "announced",
+    "evidence": [
+      {
+        "url": "https://www.gwmanz.com/au/models/suv/haval-jolion-max/",
+        "date": "2026-12-31",
+        "quote": "Up to 410km of range; DC charging from 30% to 80% in around 20 minutes. No BEV price, no peak DC kW on maker page."
+      },
+      {
+        "url": "https://thedriven.io/2026/12/19/gwm-prices-jolion-max-as-australias-most-affordable-fully-electric-suv-from-39990-driveaway/",
+        "date": "2026-12-19",
+        "quote": "Lux BEV $39,990, Ultra BEV $43,990; 58.3 kWh LFP; up to 410 km of WLTP range (table says WLTC); up to 120 kW; 11kW AC"
+      }
+    ]
+  },
+  {
+    "make": "Genesis",
+    "model": "GV60 Magma",
+    "firstSeen": "2026-12-31",
+    "lastSeen": "2026-12-31",
+    "status": "on-sale",
+    "evidence": [
+      {
+        "url": "https://www.genesis.com/au/en/models/luxury-suv-genesis/gv60-magma/highlights.html",
+        "date": "2026-12-31",
+        "quote": "Build and Order link; 448 kW. Specs page loads by JavaScript; no range, battery or DC figure read."
+      }
+    ]
+  },
+  {
+    "make": "Genesis",
+    "model": "GV90",
+    "firstSeen": "2026-12-31",
+    "lastSeen": "2026-12-31",
+    "status": "announced",
+    "evidence": [
+      {
+        "url": "https://www.genesis.com/au/en",
+        "date": "2026-12-31",
+        "quote": "GV90 Electric, Coming Soon, register your interest"
+      }
+    ]
+  },
+  {
+    "make": "Hyundai",
+    "model": "IONIQ 6 N",
+    "firstSeen": "2026-12-31",
+    "lastSeen": "2026-12-31",
+    "status": "on-sale",
+    "evidence": [
+      {
+        "url": "https://www.hyundai.com/au/en/cars/electric/ioniq6n",
+        "date": "2026-12-31",
+        "quote": "Battery capacity : 84kWh; 487km WLTP; 10-80% in approximately 18 minutes. Peak DC kW not on page (spec sheet MY27 PDF not read)."
+      }
+    ]
+  },
+  {
+    "make": "Xpeng",
+    "model": "G9L",
+    "firstSeen": "2026-12-31",
+    "lastSeen": "2026-12-31",
+    "status": "announced",
+    "evidence": [
+      {
+        "url": "https://www.xpeng.com/au/model/G9L",
+        "date": "2026-12-31",
+        "quote": "One Car, Two Energies: Pure Electric and Range-Extender. Register Your Interest; no BEV WLTP, battery or price on page."
+      }
+    ]
+  },
+  {
+    "make": "Xpeng",
+    "model": "L03",
+    "firstSeen": "2026-12-31",
+    "lastSeen": "2026-12-31",
+    "status": "announced",
+    "evidence": [
+      {
+        "url": "https://www.xpeng.com/au/model/L03",
+        "date": "2026-12-31",
+        "quote": "Pure-electric or extended-range; title says 520km Range; DC 193/236/123 kW by variant; no price or per-variant WLTP."
+      }
+    ]
+  },
+  {
+    "make": "Chery",
+    "model": "iCaur V25",
+    "firstSeen": "2026-12-31",
+    "lastSeen": "2026-12-31",
+    "status": "approved",
+    "evidence": [
+      {
+        "url": "https://thedriven.io/2026/12/22/cherys-icaur-v25-boxy-electric-suv-approved-for-sale-in-australia-starting-a-new-trend/",
+        "date": "2026-12-22",
+        "quote": "Chery's boxy iCaur V25 electric SUV approved for sale in Australia (feed headline; article not read)"
+      }
+    ]
+  },
+  {
+    "make": "Mercedes-Benz",
+    "model": "Mercedes-AMG GLC 53 electric",
+    "firstSeen": "2026-12-31",
+    "lastSeen": "2026-12-31",
+    "status": "announced",
+    "evidence": [
+      {
+        "url": "https://thedriven.io/2026/12/17/mercedes-amg-unveils-glc-53-electric-performance-suv/",
+        "date": "2026-12-17",
+        "quote": "Mercedes-AMG unveils 500 kW GLC 53 electric SUV with 621 km range (feed headline; article not read)"
+      }
+    ]
+  },
+  {
     "make": "BYD",
     "model": "Atto 2 DM-i",
     "firstSeen": "2026-11-19",
